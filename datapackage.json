@@ -1,7 +1,7 @@
 {
   "name": "edgar",
-  "title": "SEC EDGAR",
-  "description": "Metadata and reference material for SEC EDGAR filings and financial statement bulk datasets.",
+  "title": "SEC EDGAR Company Filings: Access Guide",
+  "description": "A guide to getting data out of EDGAR, the free database of filings that every US-listed company must make with the Securities and Exchange Commission, including annual and quarterly reports. Notes on company identifiers and bulk downloads, the SEC's guide to its financial statement data sets, and a download script; no filings are included.",
   "profile": "data-package",
   "licenses": [
     {

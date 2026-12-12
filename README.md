@@ -1,8 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/edgar"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Securities and Exchange Commission (SEC) EDGAR database. EDGAR contains
-regulatory filings from publicly-traded US corporations including their annual
-and quarterly reports:
+A guide to getting data out of EDGAR, the free database of filings that every US-listed company must make with the Securities and Exchange Commission, including annual and quarterly reports. Notes on company identifiers and bulk downloads, the SEC's guide to its financial statement data sets, and a download script; no filings are included.
 
 [edgar]: http://www.sec.gov/edgar.shtml
 
@@ -14,8 +12,6 @@ and quarterly reports:
 ## Human Interface
 
 See http://www.sec.gov/edgar/searchedgar/companysearch.html
-
-<img src="http://webshot.okfnlabs.org/api/generate?url=http%3A%2F%2Fwww.sec.gov%2Fedgar%2Fsearchedgar%2Fcompanysearch.html" />
 
 ## Bulk Data
 
