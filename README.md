@@ -94,7 +94,7 @@ https://www.sec.gov/Archives/edgar/full-index/2010/QTR3/xbrl.gz
 
 ### CIK lists and lookup
 
-There's a full list of all companies along with their CIK code here: http://www.sec.gov/edgar/NYU/cik.coleft.c
+The SEC publishes a full list of company names and their CIK codes at https://www.sec.gov/Archives/edgar/cik-lookup-data.txt, and a list of tickers with their CIK codes at https://www.sec.gov/files/company_tickers.json.
 
 If you want to look up a CIK or company by its ticker you can do the following query against the normal search system:
 
