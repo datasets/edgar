@@ -12,16 +12,16 @@ See https://www.sec.gov/search-filings
 
 The SEC serves every filing over HTTPS (its old FTP service is closed). See the SEC's guide to [accessing EDGAR data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data).
 
-**Scripts must say who they are.** Send a `User-Agent` header with your company name and a contact email (for example `Example Company admin@example.com`) and stay under 10 requests a second. Requests without one get a 403 error.
+**Scripts must say who they are.** Send a `User-Agent` header with your company name and a contact email (for example `Example Company admin@example.com`) and make no more than 10 requests a second. The SEC may block requests that don't.
 
 The SEC also has free JSON interfaces that need no key, at [data.sec.gov](https://www.sec.gov/search-filings/edgar-application-programming-interfaces): a company's filing history is at `https://data.sec.gov/submissions/CIK0000051143.json` and all the figures it has reported at `https://data.sec.gov/api/xbrl/companyfacts/CIK0000051143.json` (use the 10-digit CIK, zeroes included).
 
 Each company in EDGAR gets an identifier known as the CIK which is a 10 digit
-number. You can find the CIK by searching EDGAR using a name of stock market
+number. You can find the CIK by searching EDGAR using a name or stock market
 ticker.
 
 For example, [searching for IBM by ticker][ibm-search] shows us that
-the the CIK is `0000051143`.
+the CIK is `0000051143`.
 
 Note that leading zeroes are often omitted so this
 would become `51143`.
@@ -45,8 +45,9 @@ For example, for the IBM data above it would be:
 
 https://www.sec.gov/Archives/edgar/data/51143/0000051143-13-000007.txt
 
-Note, if you are looking for a nice HTML version you can find it at in the
-Archives section with a similar URL (just add -index.html):
+Note, if you are looking for a nice HTML version you can find it in the
+Archives section at a similar URL (a folder named after the accession number without
+dashes, then the accession number plus `-index.htm`):
 
 http://www.sec.gov/Archives/edgar/data/51143/000005114313000007/0000051143-13-000007-index.htm
 
@@ -54,9 +55,9 @@ http://www.sec.gov/Archives/edgar/data/51143/000005114313000007/0000051143-13-00
 
 If you want to get a list of all filings you'll want to grab an Index. As the help page explains:
 
-> The EDGAR indices are a helpful resource for HTTPS retrieval, listing the
-> following information for each filing: Company Name, Form Type, CIK, Date
-> Filed, and File Name (including folder path).
+> The EDGAR indexes list the following information for each filing: company
+> name, form type, central index key (CIK), date filed, file name (including
+> folder path).
 > 
 > Four types of indexes are available:
 > 
