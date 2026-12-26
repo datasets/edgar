@@ -1,22 +1,20 @@
 <a className="gh-badge" href="https://datahub.io/core/edgar"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-A guide to getting data out of EDGAR, the free database of filings that every US-listed company must make with the Securities and Exchange Commission, including annual and quarterly reports. Notes on company identifiers and bulk downloads, the SEC's guide to its financial statement data sets, and a download script; no filings are included.
+A guide to getting data out of EDGAR, the free database of filings that every US-listed company must make with the Securities and Exchange Commission, including annual and quarterly reports. Notes on company identifiers and bulk downloads, the SEC's guide to its financial statement data sets, and an old example script; no filings are included.
 
-[edgar]: http://www.sec.gov/edgar.shtml
-
-> All companies, foreign and domestic, are required to file registration
-> statements, periodic reports, and other forms electronically through EDGAR.
-> Anyone can access and download this information for free. [from the [SEC
-> website][edgar]]
+The SEC [describes it](https://www.sec.gov/search-filings) as "free public access to millions of informational documents filed by publicly traded companies and others".
 
 ## Human Interface
 
-See http://www.sec.gov/edgar/searchedgar/companysearch.html
+See https://www.sec.gov/search-filings
 
 ## Bulk Data
 
-~~EDGAR provides bulk access via FTP: ftp://ftp.sec.gov/ - [official
-documentation][ftp-doc]. We summarize here the main points.~~
+The SEC serves every filing over HTTPS (its old FTP service is closed). See the SEC's guide to [accessing EDGAR data](https://www.sec.gov/search-filings/edgar-search-assistance/accessing-edgar-data).
+
+**Scripts must say who they are.** Send a `User-Agent` header with your company name and a contact email (for example `Example Company admin@example.com`) and stay under 10 requests a second. Requests without one get a 403 error.
+
+The SEC also has free JSON interfaces that need no key, at [data.sec.gov](https://www.sec.gov/search-filings/edgar-application-programming-interfaces): a company's filing history is at `https://data.sec.gov/submissions/CIK0000051143.json` and all the figures it has reported at `https://data.sec.gov/api/xbrl/companyfacts/CIK0000051143.json` (use the 10-digit CIK, zeroes included).
 
 Each company in EDGAR gets an identifier known as the CIK which is a 10 digit
 number. You can find the CIK by searching EDGAR using a name of stock market
@@ -25,12 +23,10 @@ ticker.
 For example, [searching for IBM by ticker][ibm-search] shows us that
 the the CIK is `0000051143`.
 
-Note that leading zeroes are often omitted ~~(e.g. in the ftp access)~~ so this
+Note that leading zeroes are often omitted so this
 would become `51143`.
 
 [ibm-search]: http://www.sec.gov/cgi-bin/browse-edgar?CIK=ibm&action=getcompany
-
-<img src="http://webshot.okfnlabs.org/api/generate?url=http%3A%2F%2Fwww.sec.gov%2Fcgi-bin%2Fbrowse-edgar%3FCIK%3Dibm%26action%3Dgetcompany&width=1024&height=768" />
 
 Next each submission receives an 'Accession Number' (acc-no). For example,
 IBM's quarterly financial filing (form 10-Q) in October 2013 had accession
@@ -46,11 +42,6 @@ File paths are of the form:
     /edgar/data/XXX/YYY.txt
 
 For example, for the IBM data above it would be:
-
-~~ftp://ftp.sec.gov/edgar/data/51143/0000051143-13-000007.txt~~
-https://www.sec.gov/Archives/edgar/data/51143/0000051143-13-000007.txt
-
-EDGAR has retired HTTP services. Instead use the HTTPS equivalent.
 
 https://www.sec.gov/Archives/edgar/data/51143/0000051143-13-000007.txt
 
@@ -77,20 +68,15 @@ If you want to get a list of all filings you'll want to grab an Index. As the he
 
 URLs are like:
 
-~~ftp://ftp.sec.gov/edgar/full-index/2008/QTR4/master.gz~~
 https://www.sec.gov/Archives/edgar/full-index/2008/QTR4/master.gz
 
 That is, they have the following general form:
 
-    ~~ftp://ftp.sec.gov/edgar/full-index/`{YYYY}`/QTR`{1-4}`/`{index-name}`.[gz|zip]~~
     https://www.sec.gov/Archives/edgar/full-index/`{YYYY}`/QTR`{1-4}`/`{index-name}`.[gz|zip]
 
 So for XBRL in the 3rd quarter of 2010 we'd do:
 
-~~ftp://ftp.sec.gov/edgar/full-index/2010/QTR3/xbrl.gz~~
 https://www.sec.gov/Archives/edgar/full-index/2010/QTR3/xbrl.gz
-
-~~[ftp-doc]: https://www.sec.gov/edgar/searchedgar/ftpusers.htm~~
 
 ### CIK lists and lookup
 
@@ -102,18 +88,10 @@ http://www.sec.gov/cgi-bin/browse-edgar?CIK=ibm&Find=Search&owner=exclude&action
 
 Then parse the atom to grab the CIK. (If you prefer HTML output just omit output=atom).
 
-There is also a full-text company name to CIK lookup here:
+There is also a company name to CIK lookup here:
 
-http://www.sec.gov/edgar/searchedgar/cik.htmL
-
-(Note this does a POST to a 'text' API at http://www.sec.gov/cgi-bin/cik.pl.c)
+https://www.sec.gov/search-filings/cik-lookup
 
 ## Parsing XBRL Data
 
-See `scripts` and README file there.
-
-## References
-
-* CorpWatch have an excellent API and DB dump covering a lot of EDGAR info - see the [CorpWatch DataHub Entry][corpwatch]
-
-[corpwatch]: http://datahub.io/dataset/corpwatch
+See `scripts` and the README there. The script dates from 2014, is written for Python 2 and relies on a [library](https://github.com/andrewkittredge/financial_fundamentals) last changed in 2015, so treat it as an example. For new work use the JSON interfaces above, or the SEC's quarterly [Financial Statement Data Sets](https://www.sec.gov/dera/data/financial-statement-data-sets.html).
