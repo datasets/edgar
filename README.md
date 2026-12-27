@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/edgar"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-A guide to getting data out of EDGAR, the free database of filings that every US-listed company must make with the Securities and Exchange Commission, including annual and quarterly reports. Notes on company identifiers and bulk downloads, the SEC's guide to its financial statement data sets, and an old example script; no filings are included.
+The SEC gives away the filings of every US-listed company, as long as your script says who it is. A guide to getting data out of EDGAR, its free database of company filings, including annual and quarterly reports. Notes on company identifiers and bulk downloads, the SEC's guide to its financial statement data sets, and an old example script; no filings are included.
 
 The SEC [describes it](https://www.sec.gov/search-filings) as "free public access to millions of informational documents filed by publicly traded companies and others".
 

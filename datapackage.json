@@ -1,7 +1,7 @@
 {
   "name": "edgar",
   "title": "SEC EDGAR Company Filings: Access Guide",
-  "description": "A guide to getting data out of EDGAR, the free database of filings that every US-listed company must make with the Securities and Exchange Commission, including annual and quarterly reports. Notes on company identifiers and bulk downloads, the SEC's guide to its financial statement data sets, and an old example script; no filings are included.",
+  "description": "The SEC gives away the filings of every US-listed company, as long as your script says who it is. A guide to getting data out of EDGAR, its free database of company filings, including annual and quarterly reports. Notes on company identifiers and bulk downloads, the SEC's guide to its financial statement data sets, and an old example script; no filings are included.",
   "profile": "data-package",
   "licenses": [
     {
